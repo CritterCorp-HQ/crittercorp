@@ -20,6 +20,8 @@ Overview, structure and deployment: `README.md`.
 
 - German first, English second. All text in `src/i18n/` (`de.ts` is the source, `en.ts` mirrors
   its keys); a new page exists in both languages.
+- Longer legal prose (privacy policy) is Markdown per language in `src/content/<page>.<locale>.md`
+  instead of i18n strings; German is authoritative, the English version says so.
 - No Tailwind or other utility-class CSS. Styles live in the component (`<style>`, scoped by
   Astro) and use the variables from `src/styles/tokens.css`, not literal colors or sizes.
 - Ship no JavaScript unless a page really needs it (an island with `client:*`).

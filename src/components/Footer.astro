@@ -16,6 +16,7 @@ const m = useMessages(locale);
     <span>© {new Date().getFullYear()} {m.site.name}</span>
     <nav>
       <a href={getRelativeLocaleUrl(locale, "impressum/")}>{m.footer.imprint}</a>
+      <a href={getRelativeLocaleUrl(locale, "datenschutz/")}>{m.footer.privacy}</a>
       <a href={links.websiteSource}>{m.footer.source}</a>
     </nav>
   </div>
