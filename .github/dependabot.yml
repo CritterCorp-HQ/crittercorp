@@ -24,6 +24,10 @@ updates:
     cooldown:
       default-days: 7
     open-pull-requests-limit: 5
+    # @types/node follows the Node version in .node-version; its majors move with that, by hand.
+    ignore:
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
     labels: ["type: chore"]
     commit-message:
       prefix: "Deps"
