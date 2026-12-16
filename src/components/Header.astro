@@ -1,0 +1,46 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { type Locale, useMessages } from "../i18n/index.ts";
+import LanguageSwitch from "./LanguageSwitch.astro";
+
+interface Props {
+  locale: Locale;
+  route: string;
+}
+
+const { locale, route } = Astro.props;
+const m = useMessages(locale);
+---
+
+<header>
+  <div class="inner">
+    <a class="wordmark" href={getRelativeLocaleUrl(locale, "")} aria-label={m.nav.home}>
+      {m.site.name}
+    </a>
+    <LanguageSwitch locale={locale} route={route} />
+  </div>
+</header>
+
+<style>
+  header {
+    border-bottom: 1px solid var(--cc-color-border);
+  }
+
+  .inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--cc-space-md);
+    max-width: var(--cc-content-width);
+    margin: 0 auto;
+    padding: var(--cc-space-md);
+  }
+
+  .wordmark {
+    color: var(--cc-color-text);
+    font-family: var(--cc-font-family-heading);
+    font-size: var(--cc-font-size-lg);
+    font-weight: 700;
+    text-decoration: none;
+  }
+</style>

@@ -1,0 +1,36 @@
+---
+import { type Locale, useMessages } from "../i18n/index.ts";
+import { links } from "../links.ts";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const m = useMessages(locale);
+---
+
+<footer>
+  <div class="inner">
+    <span>© {new Date().getFullYear()} {m.site.name}</span>
+    <a href={links.websiteSource}>{m.footer.source}</a>
+  </div>
+</footer>
+
+<style>
+  footer {
+    border-top: 1px solid var(--cc-color-border);
+    color: var(--cc-color-text-muted);
+    font-size: var(--cc-font-size-sm);
+  }
+
+  .inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--cc-space-md);
+    max-width: var(--cc-content-width);
+    margin: 0 auto;
+    padding: var(--cc-space-lg) var(--cc-space-md);
+  }
+</style>

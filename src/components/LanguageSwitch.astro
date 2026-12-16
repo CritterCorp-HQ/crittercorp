@@ -1,0 +1,46 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { type Locale, languageNames, locales, useMessages } from "../i18n/index.ts";
+
+interface Props {
+  locale: Locale;
+  /** The current page's path without the language prefix; the switch stays on the same page. */
+  route: string;
+}
+
+const { locale, route } = Astro.props;
+const m = useMessages(locale);
+---
+
+<nav aria-label={m.nav.language}>
+  <ul>
+    {
+      locales.map((other) => (
+        <li>
+          {other === locale ? (
+            <span aria-current="true">{languageNames[other]}</span>
+          ) : (
+            <a href={getRelativeLocaleUrl(other, route)} hreflang={other} lang={other}>
+              {languageNames[other]}
+            </a>
+          )}
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style>
+  ul {
+    display: flex;
+    gap: var(--cc-space-md);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--cc-font-size-sm);
+  }
+
+  span {
+    color: var(--cc-color-text-muted);
+  }
+</style>
