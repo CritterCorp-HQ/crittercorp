@@ -11,10 +11,19 @@ export const de = {
   home: {
     title: "CritterCorp",
     tagline: "Selbst gehostete Web-Apps für dich und die Menschen, mit denen du sie teilst.",
-    construction: "Diese Seite entsteht gerade.",
+    comingSoon: "Bald geht’s los.",
     github: "CritterCorp auf GitHub",
+    imageAlt: "Eine weite, sonnige Blumenwiese unter blauem Himmel",
+  },
+  imprint: {
+    title: "Impressum",
+    provider: "Angaben gemäß § 5 DDG",
+    country: "Deutschland",
+    contact: "Kontakt",
+    email: "E-Mail",
   },
   footer: {
+    imprint: "Impressum",
     source: "Quellcode",
   },
 };

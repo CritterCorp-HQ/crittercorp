@@ -1,4 +1,5 @@
 ---
+import { getRelativeLocaleUrl } from "astro:i18n";
 import { type Locale, useMessages } from "../i18n/index.ts";
 import { links } from "../links.ts";
 
@@ -13,7 +14,10 @@ const m = useMessages(locale);
 <footer>
   <div class="inner">
     <span>© {new Date().getFullYear()} {m.site.name}</span>
-    <a href={links.websiteSource}>{m.footer.source}</a>
+    <nav>
+      <a href={getRelativeLocaleUrl(locale, "impressum/")}>{m.footer.imprint}</a>
+      <a href={links.websiteSource}>{m.footer.source}</a>
+    </nav>
   </div>
 </footer>
 
@@ -32,5 +36,10 @@ const m = useMessages(locale);
     max-width: var(--cc-content-width);
     margin: 0 auto;
     padding: var(--cc-space-lg) var(--cc-space-md);
+  }
+
+  nav {
+    display: flex;
+    gap: var(--cc-space-md);
   }
 </style>
