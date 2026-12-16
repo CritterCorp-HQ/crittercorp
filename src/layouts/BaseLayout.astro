@@ -1,0 +1,55 @@
+---
+import { getAbsoluteLocaleUrl } from "astro:i18n";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import { locales, toLocale, useMessages } from "../i18n/index.ts";
+import "../styles/global.css";
+
+interface Props {
+  /** The page's path without the language prefix, like "" for the home page or "apps/". */
+  route: string;
+  /** The page's own title; the site's name is appended. Without it the site's name alone. */
+  title?: string;
+  description?: string;
+}
+
+const { route, title, description } = Astro.props;
+const locale = toLocale(Astro.currentLocale);
+const m = useMessages(locale);
+const fullTitle = title ? `${title} · ${m.site.name}` : m.site.name;
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description ?? m.site.description} />
+    <link rel="canonical" href={getAbsoluteLocaleUrl(locale, route)} />
+    {
+      locales.map((other) => (
+        <link rel="alternate" hreflang={other} href={getAbsoluteLocaleUrl(other, route)} />
+      ))
+    }
+    <link rel="alternate" hreflang="x-default" href={getAbsoluteLocaleUrl("de", route)} />
+    <meta name="generator" content={Astro.generator} />
+  </head>
+  <body>
+    <Header locale={locale} route={route} />
+    <main>
+      <slot />
+    </main>
+    <Footer locale={locale} />
+  </body>
+</html>
+
+<style>
+  main {
+    flex: 1;
+    width: 100%;
+    max-width: var(--cc-content-width);
+    margin: 0 auto;
+    padding: var(--cc-space-xl) var(--cc-space-md);
+  }
+</style>

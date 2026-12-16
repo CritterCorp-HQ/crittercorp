@@ -1,0 +1,34 @@
+---
+import { type Locale, useMessages } from "../i18n/index.ts";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { links } from "../links.ts";
+
+interface Props {
+  locale: Locale;
+}
+
+const m = useMessages(Astro.props.locale);
+---
+
+<BaseLayout route="">
+  <section>
+    <h1>{m.home.title}</h1>
+    <p class="tagline">{m.home.tagline}</p>
+    <p>{m.home.construction}</p>
+    <p><a href={links.github}>{m.home.github}</a></p>
+  </section>
+</BaseLayout>
+
+<style>
+  h1 {
+    margin: 0 0 var(--cc-space-md);
+    font-size: var(--cc-font-size-xl);
+  }
+
+  .tagline {
+    max-width: 40rem;
+    margin: 0 0 var(--cc-space-lg);
+    color: var(--cc-color-text-muted);
+    font-size: var(--cc-font-size-lg);
+  }
+</style>
