@@ -55,7 +55,7 @@ h3 {
   font-weight: var(--cc-weight-heading);
   letter-spacing: var(--cc-tracking-heading);
   overflow-wrap: anywhere;
-  hyphens: auto;
+  hyphens: none;
 }
 
 h1 {

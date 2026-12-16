@@ -75,7 +75,6 @@ const { home } = m;
 
   a h3 {
     font-size: var(--cc-tile-name);
-    hyphens: manual;
     line-height: var(--cc-line-height-hero);
     margin-top: var(--cc-space-sm);
   }
@@ -83,7 +82,6 @@ const { home } = m;
   a p {
     margin: var(--cc-space-sm);
     font-size: var(--cc-font-size-sm);
-    hyphens: auto;
     overflow-wrap: anywhere;
   }
 
@@ -108,6 +106,10 @@ const { home } = m;
   }
 
   @media (width < 760px) {
+    p {
+      hyphens: auto;
+    }
+
     .tiles {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
