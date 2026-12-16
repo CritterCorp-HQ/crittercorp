@@ -1,7 +1,7 @@
 ---
 import type { App } from "../apps.ts";
 import { type Locale, useMessages } from "../i18n/index.ts";
-import { illustration } from "../illustrations.ts";
+import { featureArt, illustration } from "../illustrations.ts";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero from "./Hero.astro";
 import Illustration from "./Illustration.astro";
@@ -27,16 +27,21 @@ const cta = m.product.cta.replace("{app}", name);
     src={illustration(`${slug}-hero`)} alt={app.alt}>
     <Pill href={repo} suffix="↗">{cta}</Pill>
   </Hero>
-  {app.features.map(({ heading, text, alt }, index) => (
-    <section class:list={["feature", { reverse: index % 2 === 0 }]}>
-      <div class="copy">
-        <h2>{heading}</h2>
-        <p>{text}</p>
-        {index === app.features.length - 1 && "note" in app && <small>{app.note}</small>}
-      </div>
-      <Illustration src={illustration(`${slug}-feature-${index + 1}`)} alt={alt} ratio="3 / 2" />
-    </section>
-  ))}
+  {app.features.map(({ heading, text, alt }, index) => {
+    const { src, marginBlock } = featureArt(`${slug}-feature-${index + 1}`);
+    return (
+      <section class:list={["feature", { reverse: index % 2 === 0 }]}>
+        <div class="copy">
+          <h2>{heading}</h2>
+          <p>{text}</p>
+          {index === app.features.length - 1 && "note" in app && <small>{app.note}</small>}
+        </div>
+        <div style={{ marginBlock }}>
+          <Illustration src={src} alt={alt} />
+        </div>
+      </section>
+    );
+  })}
   <section class="closing" style={{ backgroundColor: accent }}>
     <h2>{m.product.heading}</h2>
     <p>{m.product.text.replaceAll("{app}", name)}</p>
@@ -48,15 +53,19 @@ const cta = m.product.cta.replace("{app}", name);
   .feature {
     width: 100%;
     max-width: var(--cc-content-width);
-    margin: auto;
+    margin-inline: auto;
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     align-items: center;
     gap: var(--cc-art-gap);
     padding: var(--cc-space-lg) var(--cc-gutter);
   }
 
   @media (width >= 760px) {
+    .reverse {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    }
+
     .reverse .copy {
       order: 1;
     }
