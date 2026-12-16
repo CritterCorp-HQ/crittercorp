@@ -1,0 +1,141 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { apps } from "../apps.ts";
+import { type Locale, useMessages } from "../i18n/index.ts";
+import { illustration } from "../illustrations.ts";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { links } from "../links.ts";
+import Hero from "./Hero.astro";
+import Illustration from "./Illustration.astro";
+import Pill from "./Pill.astro";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const m = useMessages(locale);
+const { about } = m;
+const { contact } = about;
+const cast = [
+  {
+    name: about.manager,
+    text: about.managerText,
+    accent: "var(--cc-manager)",
+    image: "about-manager-portrait",
+    alt: about.managerAlt,
+  },
+  ...apps.map(({ slug, accent }) => ({
+    name: m.apps[slug],
+    text: m.products[slug].character,
+    accent,
+    image: `tile-${slug}`,
+    alt: m.products[slug].portraitAlt,
+  })),
+];
+---
+
+<BaseLayout route="ueber/" fullBleed pageTitle={about.title} description={about.meta}>
+  <Hero headline={about.headline} sub={about.intro} src={illustration("about-hero")} alt={about.alt} />
+  <div class="content">
+    <section>
+      <h2>{about.why.heading}</h2>
+      <p>{about.why.text}</p>
+      {apps.map(({ slug, accent }) => (
+        <article class="story">
+          <div class="portrait" style={{ backgroundColor: accent }}>
+            <Illustration src={illustration(`tile-${slug}`)} alt={m.products[slug].portraitAlt} ratio="1" />
+          </div>
+          <div>
+            <h3><a href={getRelativeLocaleUrl(locale, `apps/${slug}/`)}>{m.apps[slug]}</a></h3>
+            <p>{m.products[slug].why}</p>
+          </div>
+        </article>
+      ))}
+    </section>
+    <section>
+      <h2>{about.platform.heading}</h2>
+      <p>{about.platform.text}</p>
+    </section>
+    <section>
+      <h2>{about.cast}</h2>
+      <p>{about.castIntro}</p>
+      <div class="cast">
+        {cast.map(({ name, text, accent, image, alt }) => (
+          <article style={{ backgroundColor: accent }}>
+            <Illustration src={illustration(image)} alt={alt} ratio="4 / 3" />
+            <h3>{name}</h3>
+            <p>{text}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+    <section>
+      <h2>{about.work.heading}</h2>
+      <p>{about.work.text}</p>
+    </section>
+    <section>
+      <h2>{contact.heading}</h2>
+      <p>{contact.beforeEmail}<a href={`mailto:${links.email}`}>{links.email}</a>{contact.afterEmail}</p>
+      <Pill href={links.github} suffix="↗">{contact.link}</Pill>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .content {
+    width: 100%;
+    max-width: var(--cc-content-width);
+    margin: auto;
+    padding-inline: var(--cc-gutter);
+  }
+
+  section {
+    border-top: var(--cc-rule);
+    padding-block: var(--cc-space-lg);
+  }
+
+  h3 {
+    font-size: var(--cc-font-size-lg);
+  }
+
+  p {
+    max-width: var(--cc-reading-width);
+    hyphens: auto;
+    overflow-wrap: anywhere;
+  }
+
+  .story {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 4fr);
+    gap: var(--cc-art-gap);
+    align-items: center;
+    margin-top: var(--cc-space-lg);
+  }
+
+  .cast {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--cc-space-md);
+  }
+
+  .portrait,
+  .cast article {
+    padding: var(--cc-space-md);
+    border-radius: var(--cc-radius-card);
+  }
+
+  .cast h3 {
+    margin-top: var(--cc-art-gap);
+  }
+
+  @media (width < 760px) {
+    .story, .cast {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .portrait {
+      width: 50%;
+    }
+  }
+</style>

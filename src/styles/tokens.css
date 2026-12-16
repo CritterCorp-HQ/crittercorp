@@ -13,6 +13,12 @@
   --cc-color-text: var(--cc-ink);
   --cc-color-accent: var(--cc-ink);
   --cc-rule: 1px solid var(--cc-ink);
+  --cc-radius-card: 0.875rem;
+  --cc-tile-name: clamp(1.25rem, 3vw, 2.5rem);
+  --cc-bubble-border: 0.1875rem solid var(--cc-ink);
+  --cc-manager-width: 10rem;
+  --cc-bubble-width: 13rem;
+  --cc-hero-size: clamp(2.75rem, 15.65cqi, 5rem);
   --cc-radius-pill: 100rem;
 
   --cc-font-family-body: Inter, system-ui, sans-serif;

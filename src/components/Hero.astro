@@ -1,0 +1,75 @@
+---
+import type { ImageMetadata } from "astro";
+import Illustration from "./Illustration.astro";
+
+interface Props {
+  headline: string[];
+  sub: string;
+  alt: string;
+  src?: ImageMetadata | undefined;
+  kicker?: string;
+  accent?: string;
+}
+
+const { headline, sub, alt, src, kicker, accent } = Astro.props;
+---
+
+<header style={{ backgroundColor: accent }}>
+  <div class="inner">
+    <div class="copy">
+      {kicker && <strong>{kicker}</strong>}
+      <h1>{headline.map((line, index) => <span>{index > 0 && " "}{line}</span>)}</h1>
+      <p>{sub}</p>
+      <slot />
+    </div>
+    <Illustration src={src} alt={alt} loading="eager" />
+  </div>
+</header>
+
+<style>
+  .inner {
+    max-width: var(--cc-content-width);
+    margin: auto;
+    padding: var(--cc-space-lg) var(--cc-gutter);
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--cc-art-gap);
+    align-items: center;
+  }
+
+  .copy {
+    container-type: inline-size;
+  }
+
+  strong {
+    display: block;
+    margin-bottom: var(--cc-space-md);
+    font: var(--cc-weight-heading) var(--cc-font-size-lg) var(--cc-font-family-heading);
+  }
+
+  h1 {
+    font-size: var(--cc-hero-size);
+    hyphens: manual;
+    text-wrap: balance;
+  }
+
+  span {
+    display: block;
+  }
+
+  p {
+    font-weight: var(--cc-weight-medium);
+    hyphens: auto;
+    overflow-wrap: anywhere;
+  }
+
+  @media (width < 760px) {
+    h1 {
+      font-size: var(--cc-font-size-section);
+    }
+
+    .inner {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

@@ -5,6 +5,8 @@ import { type Locale, useMessages } from "../i18n/index.ts";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { imprintAddress, links } from "../links.ts";
 
+import LegalHeading from "./LegalHeading.astro";
+
 interface Props {
   locale: Locale;
 }
@@ -16,7 +18,7 @@ const Privacy = locale === "de" ? PrivacyDe : PrivacyEn;
 ---
 
 <BaseLayout route="datenschutz/" title={m.privacy.title}>
-  <h1>{m.privacy.title}</h1>
+  <LegalHeading title={m.privacy.title} bubble={m.privacy.bubble} alt={m.privacy.alt} image="manager-privacy" />
   <article>
     <h2>{m.privacy.controller}</h2>
     <address>
@@ -32,10 +34,6 @@ const Privacy = locale === "de" ? PrivacyDe : PrivacyEn;
 <style>
   article {
     max-width: var(--cc-reading-width);
-  }
-
-  h1 {
-    margin: 0 0 var(--cc-space-lg);
   }
 
   /* The headings come from the Markdown too, so they are styled globally within the article. */

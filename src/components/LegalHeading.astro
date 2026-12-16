@@ -1,0 +1,70 @@
+---
+import { illustration } from "../illustrations.ts";
+import Illustration from "./Illustration.astro";
+
+interface Props {
+  title: string;
+  alt: string;
+  bubble: string;
+  image: string;
+}
+
+const { title, alt, bubble, image } = Astro.props;
+---
+
+<header>
+  <h1>{title}</h1>
+  <div class="manager">
+    <Illustration src={illustration(image)} alt={alt} ratio="1" loading="eager" />
+    <p>{bubble}</p>
+  </div>
+</header>
+
+<style>
+  header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--cc-art-gap);
+  }
+
+  .manager {
+    display: grid;
+    grid-template-columns: minmax(0, var(--cc-manager-width)) minmax(0, var(--cc-bubble-width));
+    align-items: start;
+    gap: var(--cc-art-gap);
+  }
+
+  p {
+    position: relative;
+    margin: 0;
+    padding: var(--cc-space-md) var(--cc-art-gap);
+    border: var(--cc-bubble-border);
+    border-radius: 50%;
+    text-align: center;
+    text-wrap: balance;
+    font: italic var(--cc-weight-heading) var(--cc-font-size-md) / var(--cc-line-height-heading) var(--cc-font-family-heading);
+    hyphens: manual;
+    overflow-wrap: anywhere;
+  }
+
+  p::before {
+    content: "";
+    position: absolute;
+    top: 55%;
+    left: 0;
+    width: var(--cc-space-lg);
+    height: var(--cc-space-md);
+    background: var(--cc-paper);
+    border-left: var(--cc-bubble-border);
+    border-bottom: var(--cc-bubble-border);
+    transform: translateX(-50%) skewX(-45deg) rotate(-23deg);
+  }
+
+  @media (width < 760px) {
+    .manager {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      align-items: center;
+    }
+  }
+</style>

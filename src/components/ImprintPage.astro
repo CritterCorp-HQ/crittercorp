@@ -2,7 +2,8 @@
 import { type Locale, useMessages } from "../i18n/index.ts";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { imprintAddress, links } from "../links.ts";
-import Illustration from "./Illustration.astro";
+
+import LegalHeading from "./LegalHeading.astro";
 
 interface Props {
   locale: Locale;
@@ -12,13 +13,7 @@ const m = useMessages(Astro.props.locale);
 ---
 
 <BaseLayout route="impressum/" title={m.imprint.title}>
-  <div class="intro">
-    <h1>{m.imprint.title}</h1>
-    <div class="manager">
-      <Illustration alt="" ratio="2 / 1" />
-    </div>
-  </div>
-
+  <LegalHeading title={m.imprint.title} bubble={m.imprint.bubble} alt={m.imprint.alt} image="manager-imprint" />
   <h2>{m.imprint.provider}</h2>
   <address>
     {imprintAddress.map((line) => <span>{line}</span>)}
@@ -30,36 +25,6 @@ const m = useMessages(Astro.props.locale);
 </BaseLayout>
 
 <style>
-  .intro {
-    display: flex;
-    align-items: center;
-    gap: var(--cc-art-gap);
-  }
-
-  .manager {
-    flex: 0 1 25%;
-  }
-
-  @media (width < 760px) {
-    .intro {
-      flex-direction: column;
-      align-items: start;
-    }
-
-    .manager {
-      width: 50%;
-    }
-
-    .manager:not(:has(:global(img))) {
-      display: none;
-    }
-  }
-
-  h1 {
-    flex: none;
-    max-width: 100%;
-  }
-
   h2 {
     margin: var(--cc-space-lg) 0 var(--cc-space-sm);
     font-size: var(--cc-font-size-lg);
