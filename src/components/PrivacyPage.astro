@@ -16,9 +16,8 @@ const Privacy = locale === "de" ? PrivacyDe : PrivacyEn;
 ---
 
 <BaseLayout route="datenschutz/" title={m.privacy.title}>
+  <h1>{m.privacy.title}</h1>
   <article>
-    <h1>{m.privacy.title}</h1>
-
     <h2>{m.privacy.controller}</h2>
     <address>
       {imprintAddress.map((line) => <span>{line}</span>)}
@@ -32,7 +31,7 @@ const Privacy = locale === "de" ? PrivacyDe : PrivacyEn;
 
 <style>
   article {
-    max-width: 44rem;
+    max-width: var(--cc-reading-width);
   }
 
   h1 {

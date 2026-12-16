@@ -1,0 +1,16 @@
+---
+import { apps } from "../../../apps.ts";
+import { useMessages } from "../../../i18n/index.ts";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+export function getStaticPaths() {
+  return apps.map(({ slug }) => ({ params: { slug } }));
+}
+
+const { slug } = Astro.params;
+const title = useMessages("en").apps[slug];
+---
+
+<BaseLayout route={`apps/${slug}/`} title={title}>
+  <h1>{title}</h1>
+</BaseLayout>

@@ -1,6 +1,7 @@
 ---
 import { getRelativeLocaleUrl } from "astro:i18n";
 import { type Locale, useMessages } from "../i18n/index.ts";
+import { links } from "../links.ts";
 import LanguageSwitch from "./LanguageSwitch.astro";
 
 interface Props {
@@ -17,30 +18,54 @@ const m = useMessages(locale);
     <a class="wordmark" href={getRelativeLocaleUrl(locale, "")} aria-label={m.nav.home}>
       {m.site.name}
     </a>
+    <nav>
+      <a href={getRelativeLocaleUrl(locale, "") + "#apps"}>{m.nav.apps}</a>
+      <a href={getRelativeLocaleUrl(locale, "ueber/")}>{m.nav.about}</a>
+      <a href={links.github}>{m.nav.github}</a>
+    </nav>
     <LanguageSwitch locale={locale} route={route} />
   </div>
 </header>
 
 <style>
   header {
-    border-bottom: 1px solid var(--cc-color-border);
+    border-bottom: var(--cc-rule);
   }
 
   .inner {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    flex-wrap: wrap;
     gap: var(--cc-space-md);
     max-width: var(--cc-content-width);
     margin: 0 auto;
-    padding: var(--cc-space-md);
+    padding: var(--cc-space-md) var(--cc-gutter);
+  }
+
+  nav {
+    display: flex;
+    gap: var(--cc-space-md);
+    font-family: var(--cc-font-family-heading);
+    font-weight: var(--cc-weight-heading);
   }
 
   .wordmark {
     color: var(--cc-color-text);
     font-family: var(--cc-font-family-heading);
-    font-size: var(--cc-font-size-lg);
-    font-weight: 700;
+    margin-right: auto;
+    font-size: var(--cc-font-size-mark);
+    font-weight: var(--cc-weight-heading);
+    font-style: italic;
+    letter-spacing: var(--cc-tracking-heading);
+    line-height: var(--cc-line-height-hero);
     text-decoration: none;
+  }
+
+  nav a {
+    text-decoration: none;
+  }
+
+  nav a:hover {
+    text-decoration: underline;
   }
 </style>

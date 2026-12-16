@@ -4,7 +4,17 @@ export const de = {
     description:
       "Selbst gehostete Web-Apps für dich und die Menschen, mit denen du sie teilst. Open Source.",
   },
+  apps: {
+    leeroy: "Leeroy",
+    "budget-budget": "Budget Budget",
+    cats: "CATS",
+    hampster: "Hampster",
+    orly: "Orly",
+  },
   nav: {
+    apps: "Apps",
+    about: "Über",
+    github: "GitHub ↗",
     home: "Startseite",
     language: "Sprache",
   },
@@ -27,6 +37,7 @@ export const de = {
     controller: "Verantwortlich für die Datenverarbeitung",
   },
   footer: {
+    copyright: "© CritterCorp",
     imprint: "Impressum",
     privacy: "Datenschutz",
     source: "Quellcode",

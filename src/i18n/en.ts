@@ -5,7 +5,17 @@ export const en: Messages = {
     name: "CritterCorp",
     description: "Self-hosted web apps for you and the people you share them with. Open source.",
   },
+  apps: {
+    leeroy: "Leeroy",
+    "budget-budget": "Budget Budget",
+    cats: "CATS",
+    hampster: "Hampster",
+    orly: "Orly",
+  },
   nav: {
+    apps: "Apps",
+    about: "About",
+    github: "GitHub ↗",
     home: "Home",
     language: "Language",
   },
@@ -28,6 +38,7 @@ export const en: Messages = {
     controller: "Controller",
   },
   footer: {
+    copyright: "© CritterCorp",
     imprint: "Legal notice",
     privacy: "Privacy",
     source: "Source code",
