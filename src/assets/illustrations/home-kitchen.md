@@ -4,7 +4,8 @@ Generated on 2026-12-16 with OpenAI’s built-in `image_gen.imagegen` tool. Mode
 
 Reference images supplied to the tool were /Users/pascal/Downloads/CritterCorp/art/leeroy.png, /Users/pascal/Downloads/CritterCorp/art/budget.png, /Users/pascal/Downloads/CritterCorp/art/cats.png, /Users/pascal/Downloads/CritterCorp/art/hampster.png, /Users/pascal/Downloads/CritterCorp/art/orly.png, /Users/pascal/Downloads/CritterCorp/art/manager.png. The final two sheets were stacked vertically in a single temporary reference to fit the five-file limit. The desktop mockups were reviewed separately.
 
-Original PNG dimensions are 1402 x 1122 pixels. Native transparency preserved without resizing or other post-processing.
+Original PNG dimensions are 1402 x 1122 pixels. Native transparency preserved without resizing.
+Trimmed to the bounds of all nonzero alpha pixels and added 28 px of transparent padding on each side (2% of the longer trimmed dimension, rounded to the nearest pixel).
 
 ## Exact prompt
 

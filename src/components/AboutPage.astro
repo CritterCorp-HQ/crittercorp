@@ -44,7 +44,7 @@ const cast = [
       {apps.map(({ slug, accent }) => (
         <article class="story">
           <div class="portrait" style={{ backgroundColor: accent }}>
-            <Illustration src={illustration(`tile-${slug}`)} alt={m.products[slug].portraitAlt} ratio="1" />
+            <Illustration src={illustration(`tile-${slug}`)} alt={m.products[slug].portraitAlt} tile />
           </div>
           <div>
             <h3><a href={getRelativeLocaleUrl(locale, `apps/${slug}/`)}>{m.apps[slug]}</a></h3>
@@ -63,7 +63,7 @@ const cast = [
       <div class="cast">
         {cast.map(({ name, text, accent, image, alt }) => (
           <article style={{ backgroundColor: accent }}>
-            <Illustration src={illustration(image)} alt={alt} ratio="4 / 3" />
+            <Illustration src={illustration(image)} alt={alt} tile />
             <h3>{name}</h3>
             <p>{text}</p>
           </article>
@@ -122,6 +122,11 @@ const cast = [
   .cast article {
     padding: var(--cc-space-md);
     border-radius: var(--cc-radius-card);
+  }
+
+  .portrait {
+    padding-bottom: 0;
+    overflow: hidden;
   }
 
   .cast h3 {

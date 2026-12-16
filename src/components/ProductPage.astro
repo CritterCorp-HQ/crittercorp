@@ -1,7 +1,7 @@
 ---
 import type { App } from "../apps.ts";
 import { type Locale, useMessages } from "../i18n/index.ts";
-import { featureArt, illustration } from "../illustrations.ts";
+import { illustration } from "../illustrations.ts";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero from "./Hero.astro";
 import Illustration from "./Illustration.astro";
@@ -27,21 +27,16 @@ const cta = m.product.cta.replace("{app}", name);
     src={illustration(`${slug}-hero`)} alt={app.alt}>
     <Pill href={repo} suffix="↗">{cta}</Pill>
   </Hero>
-  {app.features.map(({ heading, text, alt }, index) => {
-    const { src, marginBlock } = featureArt(`${slug}-feature-${index + 1}`);
-    return (
-      <section class:list={["feature", { reverse: index % 2 === 0 }]}>
-        <div class="copy">
-          <h2>{heading}</h2>
-          <p>{text}</p>
-          {index === app.features.length - 1 && "note" in app && <small>{app.note}</small>}
-        </div>
-        <div style={{ marginBlock }}>
-          <Illustration src={src} alt={alt} />
-        </div>
-      </section>
-    );
-  })}
+  {app.features.map(({ heading, text, alt }, index) => (
+    <section class:list={["feature", { reverse: index % 2 === 0 }]}>
+      <div class="copy">
+        <h2>{heading}</h2>
+        <p>{text}</p>
+        {index === app.features.length - 1 && "note" in app && <small>{app.note}</small>}
+      </div>
+      <Illustration src={illustration(`${slug}-feature-${index + 1}`)} alt={alt} />
+    </section>
+  ))}
   <section class="closing" style={{ backgroundColor: accent }}>
     <h2>{m.product.heading}</h2>
     <p>{m.product.text.replaceAll("{app}", name)}</p>

@@ -15,7 +15,7 @@ const { title, alt, bubble, image } = Astro.props;
 <header>
   <h1>{title}</h1>
   <div class="manager">
-    <Illustration src={illustration(image)} alt={alt} ratio="1" loading="eager" />
+    <Illustration src={illustration(image)} alt={alt} loading="eager" />
     <p>{bubble}</p>
   </div>
 </header>
