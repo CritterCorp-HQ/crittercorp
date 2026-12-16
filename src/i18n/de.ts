@@ -22,8 +22,13 @@ export const de = {
     contact: "Kontakt",
     email: "E-Mail",
   },
+  privacy: {
+    title: "Datenschutzerklärung",
+    controller: "Verantwortlich für die Datenverarbeitung",
+  },
   footer: {
     imprint: "Impressum",
+    privacy: "Datenschutz",
     source: "Quellcode",
   },
 };

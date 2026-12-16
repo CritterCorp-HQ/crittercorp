@@ -23,8 +23,13 @@ export const en: Messages = {
     contact: "Contact",
     email: "Email",
   },
+  privacy: {
+    title: "Privacy policy",
+    controller: "Controller",
+  },
   footer: {
     imprint: "Legal notice",
+    privacy: "Privacy",
     source: "Source code",
   },
 };

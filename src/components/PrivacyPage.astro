@@ -1,0 +1,53 @@
+---
+import { Content as PrivacyDe } from "../content/privacy.de.md";
+import { Content as PrivacyEn } from "../content/privacy.en.md";
+import { type Locale, useMessages } from "../i18n/index.ts";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { imprintAddress, links } from "../links.ts";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const m = useMessages(locale);
+// Legal prose is written per language in src/content/ rather than as i18n strings.
+const Privacy = locale === "de" ? PrivacyDe : PrivacyEn;
+---
+
+<BaseLayout route="datenschutz/" title={m.privacy.title}>
+  <article>
+    <h1>{m.privacy.title}</h1>
+
+    <h2>{m.privacy.controller}</h2>
+    <address>
+      {imprintAddress.map((line) => <span>{line}</span>)}
+      <span>{m.imprint.country}</span>
+      <span>{m.imprint.email}: <a href={`mailto:${links.email}`}>{links.email}</a></span>
+    </address>
+
+    <Privacy />
+  </article>
+</BaseLayout>
+
+<style>
+  article {
+    max-width: 44rem;
+  }
+
+  h1 {
+    margin: 0 0 var(--cc-space-lg);
+  }
+
+  /* The headings come from the Markdown too, so they are styled globally within the article. */
+  article :global(h2) {
+    margin: var(--cc-space-lg) 0 var(--cc-space-sm);
+    font-size: var(--cc-font-size-lg);
+  }
+
+  address {
+    display: flex;
+    flex-direction: column;
+    font-style: normal;
+  }
+</style>
