@@ -12,10 +12,19 @@ export const en: Messages = {
   home: {
     title: "CritterCorp",
     tagline: "Self-hosted web apps for you and the people you share them with.",
-    construction: "This site is under construction.",
+    comingSoon: "Coming soon.",
     github: "CritterCorp on GitHub",
+    imageAlt: "A wide, sunny meadow full of flowers under a blue sky",
+  },
+  imprint: {
+    title: "Legal notice",
+    provider: "Information pursuant to § 5 DDG (German Digital Services Act)",
+    country: "Germany",
+    contact: "Contact",
+    email: "Email",
   },
   footer: {
+    imprint: "Legal notice",
     source: "Source code",
   },
 };

@@ -1,0 +1,41 @@
+---
+import { type Locale, useMessages } from "../i18n/index.ts";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { imprintAddress, links } from "../links.ts";
+
+interface Props {
+  locale: Locale;
+}
+
+const m = useMessages(Astro.props.locale);
+---
+
+<BaseLayout route="impressum/" title={m.imprint.title}>
+  <h1>{m.imprint.title}</h1>
+
+  <h2>{m.imprint.provider}</h2>
+  <address>
+    {imprintAddress.map((line) => <span>{line}</span>)}
+    <span>{m.imprint.country}</span>
+  </address>
+
+  <h2>{m.imprint.contact}</h2>
+  <p>{m.imprint.email}: <a href={`mailto:${links.email}`}>{links.email}</a></p>
+</BaseLayout>
+
+<style>
+  h1 {
+    margin: 0 0 var(--cc-space-lg);
+  }
+
+  h2 {
+    margin: var(--cc-space-lg) 0 var(--cc-space-sm);
+    font-size: var(--cc-font-size-lg);
+  }
+
+  address {
+    display: flex;
+    flex-direction: column;
+    font-style: normal;
+  }
+</style>
