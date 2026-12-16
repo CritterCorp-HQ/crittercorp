@@ -15,13 +15,13 @@ pnpm install
 pnpm dev            # http://localhost:4321
 ```
 
-| Command          | What it does                                     |
-| ---------------- | ------------------------------------------------ |
-| `pnpm dev`       | Development server with hot reload               |
-| `pnpm build`     | Static site into `dist/`                         |
-| `pnpm preview`   | Serves `dist/` as it will be deployed            |
-| `pnpm typecheck` | `astro check` (TypeScript and Astro templates)   |
-| `pnpm check`     | Biome (lint and format); `pnpm fix` fixes        |
+| Command          | What it does                                   |
+| ---------------- | ---------------------------------------------- |
+| `pnpm dev`       | Development server with hot reload             |
+| `pnpm build`     | Static site into `dist/`                       |
+| `pnpm preview`   | Serves `dist/` as it will be deployed          |
+| `pnpm typecheck` | `astro check` (TypeScript and Astro templates) |
+| `pnpm check`     | Biome (lint and format); `pnpm fix` fixes      |
 
 ## Structure
 
