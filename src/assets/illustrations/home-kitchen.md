@@ -5,7 +5,6 @@ Generated on 2026-12-16 with OpenAI’s built-in `image_gen.imagegen` tool. Mode
 Reference images supplied to the tool were /Users/pascal/Downloads/CritterCorp/art/leeroy.png, /Users/pascal/Downloads/CritterCorp/art/budget.png, /Users/pascal/Downloads/CritterCorp/art/cats.png, /Users/pascal/Downloads/CritterCorp/art/hampster.png, /Users/pascal/Downloads/CritterCorp/art/orly.png, /Users/pascal/Downloads/CritterCorp/art/manager.png. The final two sheets were stacked vertically in a single temporary reference to fit the five-file limit. The desktop mockups were reviewed separately.
 
 Original PNG dimensions are 1402 x 1122 pixels. Native transparency preserved without resizing.
-Trimmed to the bounds of all nonzero alpha pixels and added 28 px of transparent padding on each side (2% of the longer trimmed dimension, rounded to the nearest pixel).
 
 ## Exact prompt
 
@@ -16,3 +15,7 @@ Single transparent PNG illustration. Copy the reference character designs exactl
 The first generated kitchen image was the sole reference for a second built-in generation pass.
 
 Preserve this entire transparent kitchen illustration exactly including every character, prop, framing, colors and native transparency. Make one tiny correction only. Give the green-suited badger at center a clearly visible yellow pencil gripped in his white hand on the viewer’s left, pencil tip touching the open ledger page as he writes. Keep ledger grid blank. No letters, text, numbers, symbols or logos anywhere.
+
+## Post-processing · 2026-12-17
+
+Cleared alpha below 8/255 and removed isolated components smaller than 20 pixels or with peak alpha below 32/255. Trimmed to visible bounds with 27 px transparent padding per side (2% of the longer side, rounded). Compressed with `pngquant --quality=80-95 --speed 1 --strip --skip-if-larger --force --ext .png`.
