@@ -182,7 +182,7 @@ export const en: Messages = {
       summary: "Your private daily newspaper, morning and evening.",
       headline: ["A newspaper", "has an end."],
       sub: "Your private daily newspaper, self-hosted: one edition in the morning, one in the evening, by your rules.",
-      alt: "Orly reads the morning edition with huge eyes, a mug steaming beside her, as a small correction slip floats down in front of her beak. From the next chair the badger raises an eyebrow.",
+      alt: "Orly reads the morning edition with huge eyes, a mug steaming beside her, as a small correction slip floats down in front of her beak. The badger stands next to her and raises an eyebrow.",
       features: [
         {
           heading: "Sources in, edition out.",
@@ -251,8 +251,9 @@ export const en: Messages = {
   },
   privacy: {
     bubble: "I wanted tracking. I was overruled.",
-    alt: "The squirrel from Management grimly holds an empty cookie jar and an unused magnifying glass, a padlock on the wall behind him. CATS glances over from their chair.",
+    alt: "The squirrel from Management glowers, holds a finger to his lips and hides a sheet of paper behind his back.",
     title: "Privacy policy",
+    heading: "Privacy policy",
     controller: "Controller",
   },
   footer: {

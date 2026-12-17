@@ -181,7 +181,7 @@ export const de = {
       summary: "Deine private Tageszeitung, morgens und abends.",
       headline: ["Eine Zeitung", "hat ein Ende."],
       sub: "Deine private Tageszeitung, selbst gehostet: eine Ausgabe am Morgen, eine am Abend, nach deinen Regeln.",
-      alt: "Orly liest mit weit aufgerissenen Augen die Morgenausgabe, daneben dampft ein Kaffee, und ein kleiner Korrekturzettel schwebt vor den Schnabel. Vom Nachbarstuhl hebt der Dachs eine Augenbraue.",
+      alt: "Orly liest mit weit aufgerissenen Augen die Morgenausgabe, daneben dampft ein Kaffee, und ein kleiner Korrekturzettel schwebt vor den Schnabel. Daneben steht der Dachs und hebt eine Augenbraue.",
       features: [
         {
           heading: "Quellen rein, Ausgabe raus.",
@@ -250,8 +250,10 @@ export const de = {
   },
   privacy: {
     bubble: "Ich wollte Tracking. Ich wurde überstimmt.",
-    alt: "Das Eichhörnchen vom Management hält grimmig ein leeres Keksglas und eine unbenutzte Lupe, hinter ihm ein Vorhängeschloss. Aus dem Sessel schaut CATS nur kurz herüber.",
+    alt: "Das Eichhörnchen vom Management legt mit finsterem Blick den Zeigefinger an die Lippen und versteckt ein Blatt Papier hinter dem Rücken.",
     title: "Datenschutzerklärung",
+    // Soft hyphen: the heading breaks between the two words on narrow screens.
+    heading: "Datenschutz\u00ADerklärung",
     controller: "Verantwortlich für die Datenverarbeitung",
   },
   footer: {
