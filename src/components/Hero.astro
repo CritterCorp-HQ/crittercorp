@@ -7,15 +7,16 @@ interface Props {
   sub: string;
   alt: string;
   src?: ImageMetadata | undefined;
+  wideCopy?: boolean;
   kicker?: string;
   accent?: string;
 }
 
-const { headline, sub, alt, src, kicker, accent } = Astro.props;
+const { headline, sub, alt, src, kicker, accent, wideCopy } = Astro.props;
 ---
 
 <header style={{ backgroundColor: accent }}>
-  <div class="inner">
+  <div class:list={["inner", { wideCopy }]}>
     <div class="copy">
       {kicker && <strong>{kicker}</strong>}
       <h1>{headline.map((line, index) => <span>{index > 0 && " "}{line}</span>)}</h1>
@@ -35,6 +36,12 @@ const { headline, sub, alt, src, kicker, accent } = Astro.props;
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     gap: var(--cc-art-gap);
     align-items: center;
+  }
+
+  @media (width >= 760px) {
+    .wideCopy {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    }
   }
 
   .copy {

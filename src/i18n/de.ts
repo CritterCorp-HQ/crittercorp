@@ -40,18 +40,18 @@ export const de = {
       },
       {
         title: "Ein Container, eine Datenbank",
-        text: "Jede App braucht nur sich selbst und PostgreSQL. Updates startest du auf der Seite „System“, vorher macht sie ein Datenbank-Backup.",
+        text: "Jede App braucht nur sich selbst und PostgreSQL. Updates installiert sie selbst.",
       },
       {
-        title: "Signierte Images",
-        text: "Die Images werden in der CI gebaut und per Sigstore signiert. Der Updater installiert nur signierte.",
+        title: "KI, wo sie hilft",
+        text: "Wo es sinnvoll ist, arbeitet KI mit: CATS schlägt Tags vor, und über den MCP-Server von Leeroy arbeitet dein KI-Assistent mit. Nötig ist sie nie; ohne Anbindung funktioniert alles, und keine Daten verlassen deinen Server.",
       },
     ],
   },
   product: {
     cta: "{app} holen",
     heading: "Selbst hosten ist langweilig. Mit Absicht.",
-    text: "{app} braucht eine App, eine PostgreSQL-Datenbank und ein „docker compose up“. Updates startest du auf der Seite „System“; vorher macht {app} ein Datenbank-Backup, und installiert werden nur signierte Images.",
+    text: "{app} braucht eine App, eine PostgreSQL-Datenbank und ein „docker compose up“. Danach aktualisiert sich {app} selbst, und installiert werden nur signierte Images.",
   },
   products: {
     leeroy: {
@@ -74,27 +74,27 @@ export const de = {
         },
         {
           heading: "Kein Konto? Kein Problem.",
-          text: "Sammle Meldungen über einen öffentlichen Intake-Link, ohne dass sich jemand anmelden muss; sie landen in einem Status, in dem Mitglieder sie sichten. Eine REST-API mit Tokens bindet deine Werkzeuge an, und über den MCP-Server arbeitet dein KI-Assistent mit, innerhalb derselben Grenzen wie das Token.",
+          text: "Sammle Meldungen über einen öffentlichen Intake-Link, ohne dass sich jemand anmelden muss; Mitglieder sichten die Meldungen. Eine REST-API mit Tokens bindet deine Werkzeuge an, und über den MCP-Server arbeitet dein KI-Assistent mit.",
           alt: "Papierflieger segeln durchs Fenster, und Leeroy springt mit einem Kescher nach ihnen. CATS zeigt am Fenster mit einer Klaue in den Raum.",
         },
       ],
       portraitAlt:
         "Leeroy, das Huhn mit Visier und rotem Kamm, reißt den Schnabel auf und hält begeistert einen Zettel in der Flügelspitze.",
-      why: "Redmine und Jira brauchen zu viel Konfiguration, Plane zu viele Ressourcen für Funktionen, die hier niemand nutzt, Vikunja kann zu wenig, und Todoist besteht auf einer Methode. Leeroy ist ein Container plus PostgreSQL, funktioniert ohne Einrichtung und passt sich an, wo der Ablauf es verlangt. Benannt ist es nach Leeroy Jenkins, der einen Plan hatte, irgendwie.",
+      why: "Andere Aufgabenverwaltungen brauchen viel Konfiguration, viele Ressourcen für Funktionen, die niemand nutzt, können zu wenig oder bestehen auf einer bestimmten Methode. Leeroy ist ein Container plus PostgreSQL, funktioniert ohne Einrichtung und passt sich an, wo der Ablauf es verlangt.",
       character:
         "Das Huhn hört den ersten umsetzbaren Satz und rennt los, ihn umzusetzen. Der Witz ist, wie begeistert Leeroy darüber ist, eine Aufgabe zu haben.",
     },
     "budget-budget": {
       title: "Budget Budget – selbst gehostetes Umschlag-Budget | CritterCorp",
-      meta: "Budget Budget ist selbst gehostetes Umschlag-Budget: jedem Cent einen Job geben, Bankimport über Enable Banking und gemeinsame Budgets. Open Source.",
+      meta: "Budget Budget ist selbst gehostetes Umschlag-Budget: Geld auf Kategorien verteilen, Bankimport über Enable Banking und gemeinsame Budgets. Open Source.",
       summary: "Umschlag-Budget mit automatischem Bankimport.",
-      headline: ["Jeder Cent", "hat einen Job."],
-      sub: "Selbst gehostetes Umschlag-Budget, das sich wie ein Produkt anfühlt und nicht wie eine Datenbank mit Formular.",
+      headline: ["Geld, das weiß,", "wo es hingehört."],
+      sub: "Selbst gehostetes Umschlag-Budget, das sich bedient wie eine gute App und nicht wie eine Datenbank mit Formular.",
       alt: "Das Management reicht dem Dachs stolz einen Beleg für zwölf Notfall-Croissants. Der Dachs lässt die Augen geschlossen und hebt nur eine Augenbraue.",
       features: [
         {
           heading: "Das Budget zuerst.",
-          text: "Das Budget ist der Startbildschirm: Du weist jedem Cent seine Aufgabe zu, schiebst Geld zwischen Kategorien hin und her und setzt Ziele. Konten und Buchungen stehen im Dienst des Budgets, nicht umgekehrt.",
+          text: "Das Budget ist der Startbildschirm: Du verteilst dein Geld auf Kategorien, schiebst es zwischen ihnen hin und her und setzt Ziele. Konten und Buchungen stehen im Dienst des Budgets, nicht umgekehrt.",
           alt: "Der Dachs verteilt Münzen auf Umschläge mit kleinen Symbolen und betrachtet die letzte Münze in der Pfote. Hampster schiebt hoffnungsvoll eine Schallplatte zum nächsten Umschlag.",
         },
         {
@@ -110,9 +110,9 @@ export const de = {
       ],
       portraitAlt:
         "Der Dachs von Budget Budget mit eckiger Brille, geschlossenen Augen und einer hochgezogenen Augenbraue, den Bleistift über dem Kassenbuch.",
-      why: "YNAB wurde teuer und verschlechterte bestehende Funktionen; Firefly III kann alles, fühlt sich aber an, als schriebe man Zeilen in eine Datenbank. Budget Budget will YNABs Komfort mit der Offenheit von Firefly III verbinden. Die App ist im täglichen Einsatz.",
+      why: "Bekannte Budget-Apps wurden teuer, offene fühlen sich an, als schriebe man Zeilen in eine Datenbank, und eine Alternative wirbt tatsächlich mit nichts anderem, als billiger zu sein als eine andere. Das war zu wenig. Budget Budget verbindet den Komfort einer guten App mit der Offenheit selbst gehosteter Software. Die App ist im täglichen Einsatz.",
       character:
-        "Der Dachs hat jedem Cent längst einen Job zugewiesen. Mitten im Trubel trägt eine einzige hochgezogene Augenbraue die ganze Szene.",
+        "Der Dachs weiß längst, wo jeder Cent hingehört. Mitten im Trubel trägt eine einzige hochgezogene Augenbraue die ganze Szene.",
     },
     cats: {
       title: "CATS – selbst gehostete Lesezeichenverwaltung | CritterCorp",
@@ -134,13 +134,13 @@ export const de = {
         },
         {
           heading: "Sortieren kann warten.",
-          text: "Tags und Kategorien bringen Ordnung, wenn du Zeit dafür hast; die Suche läuft über Titel, Adresse, Beschreibung, Notizen und Tags. Optional ergänzt ein Sprachmodell über eine OpenAI-kompatible API Tags und schlägt Kategorien vor; ohne diese Anbindung verlassen keine Daten den Server.",
+          text: "Tags und Kategorien bringen Ordnung, wenn du Zeit dafür hast; die Suche läuft über Titel, Adresse, Beschreibung, Notizen und Tags. Optional ergänzt KI Tags und schlägt Kategorien vor; ohne diese Anbindung verlassen keine Daten den Server.",
           alt: "CATS zieht ohne hinzusehen das richtige Lesezeichen aus einem wilden Stapel, vor farbigen Schubladen. Leeroy wühlt im selben Stapel und findet nur Papier.",
         },
       ],
       portraitAlt:
         "CATS, die Katze mit schmalem gelbem Auge und roter Linse, fächert drei Lesezeichen in ihrer Metallklaue auf.",
-      why: "Die Alternativen sind entweder schwer (Karakeep bringt einen Headless-Browser, eine Suchmaschine und KI-Tagging mit) oder nicht selbst gehostet (Raindrop.io). CATS, kurz für Collected Articles, Tabs & Sites, ist ein Container plus PostgreSQL. Standardmäßig ist alles privat; über Sammlungen mit Rollen und Einladungen teilst du es mit dem Haushalt oder einem kleinen Team.",
+      why: "Eigentlich sollte es nur ums Speichern von Lesezeichen gehen. Die Alternativen bringen Headless-Browser, Suchmaschinen und KI-Tagging mit oder lassen sich nicht selbst hosten, und abschalten lässt sich der Firlefanz selten. CATS ist ein Container plus PostgreSQL. Standardmäßig ist alles privat; über Sammlungen mit Rollen und Einladungen teilst du es mit dem Haushalt oder einem kleinen Team.",
       character:
         "Die Kapitänin behandelt eine Lesezeichensammlung wie eine eroberte Galaxie. Ein langsamer Blick genügt, um Management zurück auf den Flur zu schicken.",
     },
@@ -170,7 +170,7 @@ export const de = {
       ],
       portraitAlt:
         "Hampster, der Hamster mit runden Backen und eckiger Brille, hebt mitten im Satz den Finger, eine Schallplatte unter dem Arm.",
-      why: "Discogs und Goodreads decken je eine Medienart ab, CLZ braucht pro Art eine App und ein Abo, und Delicious Library, das mit der Laptop-Kamera scannte, gibt es nicht mehr. Hampster soll der selbst gehostete Ort für alles sein: eine Sammlung scannen, Daten aus Quellen holen, eine Wunschliste führen. Der Name: „hamstern“ ist deutsch für horten, und der Hampster Dance von 1998 wurde tatsächlich eine Single.",
+      why: "Für einzelne Medienarten gibt es gute Seiten, für Bücher, für Platten, für Filme. Die beste Software, um alles zusammen zu verwalten, war lange ein Java-Client. Hampster soll der selbst gehostete Ort für alles sein: eine Sammlung scannen, Daten aus Quellen holen, eine Wunschliste führen.",
       character:
         "Eine höfliche Frage zu einem Roman bringt dir eine Führung durch rumänischen Synthwave von 1993 ein. Die Begeisterung ist echt, das Publikum optional.",
       note: "In Planung: der aktuelle Neu- und Gebrauchtwert deiner Sammlung und öffentliche Schaufenster für alles, was zum Verkauf steht.",
@@ -201,25 +201,25 @@ export const de = {
       ],
       portraitAlt:
         "Orly, die Eule, den Kopf im Nacken, riesige gelbe Augen und die Lesebrille auf der Schnabelspitze, dazu Zeitung und Kaffee.",
-      why: "Feedreader zeigen einen endlosen Strom mit Zählern für Ungelesenes. Eine Zeitung dagegen ist ausgewählt, hat ein Ende, und die von gestern bleibt die von gestern. Orly liest deine Quellen und stellt daraus Ausgaben nach deinen Regeln zusammen. Die App wird beim Benutzen weitergebaut: Entscheidungen fallen, wenn der Alltag zeigt, was fehlt.",
+      why: "Feedreader zeigen einen endlosen Strom mit Zählern für Ungelesenes. Eine Zeitung dagegen ist ausgewählt, hat ein Ende, und die von gestern bleibt die von gestern. Orly liest deine Quellen und stellt daraus Ausgaben nach deinen Regeln zusammen. Mit jeder Ausgabe stellst du nach, was fehlt und was zu viel ist, bis die Zeitung so ist, wie du sie lesen willst.",
       character:
         "Jede Morgenausgabe überrascht die Eule vollständig. Bis zum Abend haben sich die Federn gelegt, und dieselben großen Augen sind wieder wach.",
     },
   },
   about: {
     title: "Über CritterCorp",
-    meta: "CritterCorp ist eine Sammlung selbst gehosteter Web-Apps, gebaut von Pascal Greilach für den eigenen Haushalt und die Menschen, mit denen er sie teilt.",
+    meta: "CritterCorp ist eine Sammlung selbst gehosteter Web-Apps, gebaut von Pascal für den eigenen Haushalt und alle, mit denen die Apps geteilt werden.",
     headline: ["Ein Mensch.", "Sechs Kollegen."],
     intro:
-      "CritterCorp ist eine Sammlung selbst gehosteter Web-Apps. Gebaut hat sie Pascal Greilach, allein, für den eigenen Haushalt und die Menschen, mit denen er sie teilt.",
+      "CritterCorp ist eine Sammlung selbst gehosteter Web-Apps, gebaut von Pascal, allein. Pascal ist Software Engineer und erst zufrieden, wenn Software perfekt ist. Die Apps entstehen für den eigenen Haushalt und alle, mit denen Pascal sie teilt.",
     alt: "Das Management stellt sich stolz vor fünf Schreibtische und zeigt mit dem Daumen auf sich selbst. Hinten steht ein einsamer Schreibtisch mit Tasse und Kopfhörer, und der Dachs hebt eine Augenbraue.",
     why: {
       heading: "Warum selbst gehostet und Open Source",
-      text: "Jede App läuft auf deinem eigenen Server. CritterCorp betreibt keinen Dienst für andere: Die Apps als gehosteten Dienst anzubieten ist ausdrücklich kein Ziel. Mehrere Apps gibt es, weil die gehosteten Alternativen zu teuer wurden oder sich nicht selbst betreiben lassen. Damit Selbsthosten unspektakulär bleibt, sind alle Apps gleich gebaut: ein „docker compose up“, Updates mit vorherigem Backup, signierte Images. Der Quellcode ist offen.",
+      text: "Jede App läuft auf deinem eigenen Server. CritterCorp betreibt keinen Dienst für andere: Die Apps als gehosteten Dienst anzubieten ist ausdrücklich kein Ziel. Mehrere Apps gibt es, weil die gehosteten Alternativen zu teuer wurden oder sich nicht selbst betreiben lassen. Damit Selbsthosten unspektakulär bleibt, sind alle Apps gleich gebaut: ein „docker compose up“, und um Updates kümmern sie sich selbst. Der Quellcode ist offen.",
     },
     platform: {
       heading: "Eine Plattform für alle",
-      text: "Alle Apps wachsen aus derselben Vorlage, der Plattform von Budget Budget. Sie bringt Konten mit starken Passwörtern und optionalem zweiten Faktor mit, gemeinsame Arbeitsbereiche mit Rollen und Einladungen, ein Docker-Deployment aus einem Container plus PostgreSQL und eine Oberfläche auf Deutsch und Englisch. Updates installierst du auf der Seite „System“, mit Datenbank-Backup davor; die Images sind per Sigstore signiert, und der Updater installiert nur signierte. Jede App nennt den gemeinsamen Arbeitsbereich anders: Arbeitsbereich in Leeroy, Budget in Budget Budget, Sammlung in CATS und Hampster, Zeitung in Orly. Orly ist dabei eine Ein-Personen-Zeitung; das Teilen ist dort ausgeschaltet.",
+      text: "Alle Apps stehen auf demselben Fundament, deshalb kann jede, was alle können: Konten mit zweitem Faktor, Teilen mit Rollen und Einladungen, Deployment per Docker, Updates, die sich selbst installieren, signierte Images und eine Oberfläche auf Deutsch und Englisch.",
     },
     cast: "Das Team",
     castIntro: "Fünf Apps, fünf Gesichter, ein Management.",

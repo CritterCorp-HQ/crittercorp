@@ -23,7 +23,7 @@ const cta = m.product.cta.replace("{app}", name);
 ---
 
 <BaseLayout route={`apps/${slug}/`} fullBleed pageTitle={app.title} description={app.meta}>
-  <Hero headline={app.headline} sub={app.sub} kicker={name} accent={accent}
+  <Hero wideCopy={slug === "budget-budget"} headline={app.headline} sub={app.sub} kicker={name} accent={accent}
     src={illustration(`${slug}-hero`)} alt={app.alt}>
     <Pill href={repo} suffix="↗">{cta}</Pill>
   </Hero>

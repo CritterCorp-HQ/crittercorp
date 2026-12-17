@@ -1,11 +1,10 @@
 ---
 import { getRelativeLocaleUrl } from "astro:i18n";
-import { apps } from "../apps.ts";
 import { type Locale, useMessages } from "../i18n/index.ts";
 import { illustration } from "../illustrations.ts";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import AppTiles from "./AppTiles.astro";
 import Hero from "./Hero.astro";
-import Illustration from "./Illustration.astro";
 import Pill from "./Pill.astro";
 
 interface Props {
@@ -23,15 +22,7 @@ const { home } = m;
   </Hero>
   <section id="apps">
     <h2>{home.team}</h2>
-    <div class="tiles">
-      {apps.map(({ slug, accent }) => (
-        <a href={getRelativeLocaleUrl(locale, `apps/${slug}/`)} style={{ backgroundColor: accent }}>
-          <Illustration src={illustration(`tile-${slug}`)} alt="" tile />
-          <h3>{m.apps[slug]}</h3>
-          <p>{m.products[slug].summary}</p>
-        </a>
-      ))}
-    </div>
+    <AppTiles locale={locale} />
   </section>
   <section>
     <h2>{home.platform}</h2>
@@ -55,34 +46,8 @@ const { home } = m;
     padding-inline: var(--cc-gutter);
   }
 
-  .tiles {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: var(--cc-space-sm);
-    margin-top: var(--cc-space-md);
-  }
-
-  a {
-    padding: var(--cc-space-sm);
-    border-radius: var(--cc-radius-card);
-    text-decoration: none;
-    text-align: center;
-  }
-
-  a:hover h3 {
-    text-decoration: underline;
-  }
-
-  a h3 {
-    font-size: var(--cc-tile-name);
-    line-height: var(--cc-line-height-hero);
-    margin-top: var(--cc-space-sm);
-  }
-
-  a p {
-    margin: var(--cc-space-sm);
-    font-size: var(--cc-font-size-sm);
-    overflow-wrap: anywhere;
+  #apps h2 {
+    margin-bottom: var(--cc-space-md);
   }
 
   .points {
@@ -108,14 +73,6 @@ const { home } = m;
   @media (width < 760px) {
     p {
       hyphens: auto;
-    }
-
-    .tiles {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    a h3 {
-      font-size: var(--cc-font-size-lg);
     }
 
     .points {
