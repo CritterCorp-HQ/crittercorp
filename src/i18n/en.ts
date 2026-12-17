@@ -209,10 +209,10 @@ export const en: Messages = {
   },
   about: {
     title: "About CritterCorp",
-    meta: "CritterCorp is a suite of self-hosted web apps, built by Pascal for one household and everyone the apps are shared with.",
+    meta: "CritterCorp is a suite of self-hosted web apps by Pascal, developed with coding agents, for one household and everyone the apps are shared with.",
     headline: ["One person.", "Six colleagues."],
     intro:
-      "CritterCorp is a suite of self-hosted web apps, built by Pascal, alone. Pascal is a software engineer and only satisfied when software is perfect. The apps are made for one household and everyone Pascal shares them with.",
+      "CritterCorp is a suite of self-hosted web apps. Behind it is Pascal, a software engineer who is only satisfied when software is perfect. The apps are developed with coding agents: Pascal sets the direction and the bar, the agents write the code. They are made for one household and everyone Pascal shares them with.",
     alt: "Management stands proudly in front of five desks and points a thumb at himself. In the back is a lone desk with a mug and headphones, and the badger raises an eyebrow.",
     why: {
       heading: "Why self-hosted and open source",

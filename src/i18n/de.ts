@@ -208,10 +208,10 @@ export const de = {
   },
   about: {
     title: "Über CritterCorp",
-    meta: "CritterCorp ist eine Sammlung selbst gehosteter Web-Apps, gebaut von Pascal für den eigenen Haushalt und alle, mit denen die Apps geteilt werden.",
+    meta: "CritterCorp ist eine Sammlung selbst gehosteter Web-Apps von Pascal, entwickelt mit Coding-Agenten, für den eigenen Haushalt und alle, mit denen die Apps geteilt werden.",
     headline: ["Ein Mensch.", "Sechs Kollegen."],
     intro:
-      "CritterCorp ist eine Sammlung selbst gehosteter Web-Apps, gebaut von Pascal, allein. Pascal ist Software Engineer und erst zufrieden, wenn Software perfekt ist. Die Apps entstehen für den eigenen Haushalt und alle, mit denen Pascal sie teilt.",
+      "CritterCorp ist eine Sammlung selbst gehosteter Web-Apps. Dahinter steht Pascal, Software Engineer und erst zufrieden, wenn Software perfekt ist. Entwickelt werden die Apps mit Coding-Agenten: Pascal gibt Richtung und Maßstab vor, den Code schreiben die Agenten. Die Apps entstehen für den eigenen Haushalt und alle, mit denen Pascal sie teilt.",
     alt: "Das Management stellt sich stolz vor fünf Schreibtische und zeigt mit dem Daumen auf sich selbst. Hinten steht ein einsamer Schreibtisch mit Tasse und Kopfhörer, und der Dachs hebt eine Augenbraue.",
     why: {
       heading: "Warum selbst gehostet und Open Source",
