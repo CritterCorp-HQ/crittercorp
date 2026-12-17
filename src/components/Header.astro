@@ -1,6 +1,8 @@
 ---
 import { getRelativeLocaleUrl } from "astro:i18n";
 import { type Locale, useMessages } from "../i18n/index.ts";
+import { links } from "../links.ts";
+import AppTiles from "./AppTiles.astro";
 import LanguageSwitch from "./LanguageSwitch.astro";
 
 interface Props {
@@ -17,30 +19,89 @@ const m = useMessages(locale);
     <a class="wordmark" href={getRelativeLocaleUrl(locale, "")} aria-label={m.nav.home}>
       {m.site.name}
     </a>
+    <nav>
+      {route ? (
+        <>
+          <button type="button" popovertarget="app-picker">{m.nav.apps}</button>
+          <div id="app-picker" popover="auto">
+            <AppTiles locale={locale} route={route} />
+          </div>
+        </>
+      ) : (
+        <a href={getRelativeLocaleUrl(locale, "") + "#apps"}>{m.nav.apps}</a>
+      )}
+      <a href={getRelativeLocaleUrl(locale, "ueber/")}>{m.nav.about}</a>
+      <a href={links.github}>{m.nav.github}</a>
+    </nav>
     <LanguageSwitch locale={locale} route={route} />
   </div>
 </header>
 
 <style>
   header {
-    border-bottom: 1px solid var(--cc-color-border);
+    anchor-name: --header;
+    border-bottom: var(--cc-rule);
   }
 
   .inner {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    flex-wrap: wrap;
     gap: var(--cc-space-md);
     max-width: var(--cc-content-width);
     margin: 0 auto;
-    padding: var(--cc-space-md);
+    padding: var(--cc-space-md) var(--cc-gutter);
+  }
+
+  nav {
+    display: flex;
+    gap: var(--cc-space-md);
+    font-family: var(--cc-font-family-heading);
+    font-weight: var(--cc-weight-heading);
   }
 
   .wordmark {
     color: var(--cc-color-text);
     font-family: var(--cc-font-family-heading);
-    font-size: var(--cc-font-size-lg);
-    font-weight: 700;
+    margin-right: auto;
+    font-size: var(--cc-font-size-mark);
+    font-weight: var(--cc-weight-heading);
+    font-style: italic;
+    letter-spacing: var(--cc-tracking-heading);
+    line-height: var(--cc-line-height-hero);
     text-decoration: none;
+  }
+
+  button {
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  [popover] {
+    position: absolute;
+    position-anchor: --header;
+    inset: var(--cc-space-xl) 0 auto;
+    top: anchor(bottom);
+    margin: 0 auto;
+    width: 100%;
+    max-width: var(--cc-content-width);
+    max-height: calc(100dvh - anchor-size(height, var(--cc-space-xl)));
+    padding: var(--cc-space-lg) var(--cc-gutter);
+    background: var(--cc-paper);
+    border: var(--cc-rule);
+    border-top: none;
+    font: var(--cc-font-size-md) / var(--cc-line-height-body) var(--cc-font-family-body);
+  }
+
+  nav > a {
+    text-decoration: none;
+  }
+
+  nav > a:hover, button:hover, button:has(+ :popover-open) {
+    text-decoration: underline;
   }
 </style>

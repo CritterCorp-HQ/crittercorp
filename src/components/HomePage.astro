@@ -1,90 +1,82 @@
 ---
-import { Picture } from "astro:assets";
-import meadow from "../assets/meadow.png";
+import { getRelativeLocaleUrl } from "astro:i18n";
 import { type Locale, useMessages } from "../i18n/index.ts";
+import { illustration } from "../illustrations.ts";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { links } from "../links.ts";
+import AppTiles from "./AppTiles.astro";
+import Hero from "./Hero.astro";
+import Pill from "./Pill.astro";
 
 interface Props {
   locale: Locale;
 }
 
-const m = useMessages(Astro.props.locale);
+const { locale } = Astro.props;
+const m = useMessages(locale);
+const { home } = m;
 ---
 
-<BaseLayout route="" fullBleed>
-  <section class="hero">
-    <Picture
-      class="meadow"
-      src={meadow}
-      alt={m.home.imageAlt}
-      formats={["avif", "webp"]}
-      fallbackFormat="jpg"
-      widths={[640, 1024, meadow.width]}
-      sizes="100vw"
-      loading="eager"
-      fetchpriority="high"
-    />
-    <div class="text">
-      <h1>{m.home.title}</h1>
-      <p class="tagline">{m.home.tagline}</p>
-      <p class="soon">{m.home.comingSoon}</p>
-      <p><a href={links.github}>{m.home.github}</a></p>
+<BaseLayout route="" fullBleed pageTitle={home.title} description={home.meta}>
+  <Hero headline={home.headline} sub={home.sub} src={illustration("home-kitchen")} alt={home.alt}>
+    <Pill href={getRelativeLocaleUrl(locale, "") + "#apps"} suffix="↓">{home.cta}</Pill>
+  </Hero>
+  <section id="apps">
+    <h2>{home.team}</h2>
+    <AppTiles locale={locale} />
+  </section>
+  <section>
+    <h2>{home.platform}</h2>
+    <p>{home.intro}</p>
+    <div class="points">
+      {home.points.map(({ title, text }) => (
+        <article>
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </article>
+      ))}
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  /* The meadow fills the page between header and footer; the text sits on its sky. */
-  .hero {
-    position: relative;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    min-height: 75vh;
-    overflow: hidden;
-  }
-
-  .hero :global(picture),
-  .hero :global(.meadow) {
-    position: absolute;
-    inset: 0;
+  section {
     width: 100%;
-    height: 100%;
+    max-width: var(--cc-content-width);
+    margin: 0 auto var(--cc-space-xl);
+    padding-inline: var(--cc-gutter);
   }
 
-  .hero :global(.meadow) {
-    object-fit: cover;
-    object-position: center bottom;
+  #apps h2 {
+    margin-bottom: var(--cc-space-md);
   }
 
-  /* The image is always bright, also in dark mode, so the text on it keeps light-mode colors. */
-  .text {
-    position: relative;
-    max-width: 40rem;
-    padding: var(--cc-space-xl) var(--cc-space-md) 0;
-    color: #1f1d1a;
-    text-align: center;
-    text-shadow: 0 0 1.5rem rgb(255 255 255 / 0.8);
+  .points {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--cc-art-gap);
+    margin-top: var(--cc-space-lg);
   }
 
-  h1 {
-    margin: 0 0 var(--cc-space-md);
-    font-size: var(--cc-font-size-xl);
+  article {
+    border-top: var(--cc-rule);
+    padding-top: var(--cc-space-md);
   }
 
-  .tagline {
-    margin: 0 0 var(--cc-space-md);
+  article h3 {
     font-size: var(--cc-font-size-lg);
   }
 
-  .soon {
-    margin: 0 0 var(--cc-space-sm);
-    font-weight: 700;
+  section > p {
+    max-width: var(--cc-reading-width);
   }
 
-  .text a {
-    color: #1f1d1a;
+  @media (width < 760px) {
+    p {
+      hyphens: auto;
+    }
+
+    .points {
+      grid-template-columns: 1fr;
+    }
   }
 </style>

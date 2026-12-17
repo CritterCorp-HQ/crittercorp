@@ -1,0 +1,89 @@
+---
+import type { App } from "../apps.ts";
+import { type Locale, useMessages } from "../i18n/index.ts";
+import { illustration } from "../illustrations.ts";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "./Hero.astro";
+import Illustration from "./Illustration.astro";
+import Pill from "./Pill.astro";
+
+interface Props {
+  app: App;
+  locale: Locale;
+}
+
+const {
+  app: { slug, repo, accent },
+  locale,
+} = Astro.props;
+const m = useMessages(locale);
+const app = m.products[slug];
+const name = m.apps[slug];
+const cta = m.product.cta.replace("{app}", name);
+---
+
+<BaseLayout route={`apps/${slug}/`} fullBleed pageTitle={app.title} description={app.meta}>
+  <Hero wideCopy={slug === "budget-budget"} headline={app.headline} sub={app.sub} kicker={name} accent={accent}
+    src={illustration(`${slug}-hero`)} alt={app.alt}>
+    <Pill href={repo} suffix="↗">{cta}</Pill>
+  </Hero>
+  {app.features.map(({ heading, text, alt }, index) => (
+    <section class:list={["feature", { reverse: index % 2 === 0 }]}>
+      <div class="copy">
+        <h2>{heading}</h2>
+        <p>{text}</p>
+        {index === app.features.length - 1 && "note" in app && <small>{app.note}</small>}
+      </div>
+      <Illustration src={illustration(`${slug}-feature-${index + 1}`)} alt={alt} />
+    </section>
+  ))}
+  <section class="closing" style={{ backgroundColor: accent }}>
+    <h2>{m.product.heading}</h2>
+    <p>{m.product.text.replaceAll("{app}", name)}</p>
+    <Pill href={repo} suffix="↗">{cta}</Pill>
+  </section>
+</BaseLayout>
+
+<style>
+  .feature {
+    width: 100%;
+    max-width: var(--cc-content-width);
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: center;
+    gap: var(--cc-art-gap);
+    padding: var(--cc-space-lg) var(--cc-gutter);
+  }
+
+  @media (width >= 760px) {
+    .reverse {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    }
+
+    .reverse .copy {
+      order: 1;
+    }
+  }
+
+  @media (width < 760px) {
+    .feature {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  small {
+    font-size: var(--cc-font-size-sm);
+  }
+
+  .closing {
+    padding: var(--cc-space-xl) var(--cc-gutter);
+    text-align: center;
+  }
+
+  p {
+    overflow-wrap: anywhere;
+    max-width: var(--cc-reading-width);
+    margin-inline: auto;
+  }
+</style>

@@ -1,0 +1,10 @@
+---
+import { apps } from "../../apps.ts";
+import ProductPage from "../../components/ProductPage.astro";
+
+export function getStaticPaths() {
+  return apps.map((app) => ({ params: { slug: app.slug }, props: { app } }));
+}
+---
+
+<ProductPage app={Astro.props.app} locale="de" />

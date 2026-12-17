@@ -1,0 +1,119 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { apps } from "../apps.ts";
+import { type Locale, useMessages } from "../i18n/index.ts";
+import { illustration } from "../illustrations.ts";
+import Illustration from "./Illustration.astro";
+
+interface Props {
+  locale: Locale;
+  route?: string;
+}
+
+const { locale, route } = Astro.props;
+const m = useMessages(locale);
+---
+
+<div class:list={["tiles", { menu: route }]}>
+  {apps.map(({ slug, accent }) => (
+    <a
+      aria-current={route === `apps/${slug}/` ? "page" : undefined}
+      href={getRelativeLocaleUrl(locale, `apps/${slug}/`)}
+      style={{ backgroundColor: accent }}
+    >
+      <Illustration src={illustration(`tile-${slug}`)} alt="" tile />
+      <div>
+        <strong>{m.apps[slug]}</strong>
+        <p>{m.products[slug].summary}</p>
+      </div>
+    </a>
+  ))}
+</div>
+
+<style>
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--cc-space-sm);
+  }
+
+  a {
+    border: var(--cc-rule);
+    padding: var(--cc-space-sm);
+    border-radius: var(--cc-radius-card);
+    text-decoration: none;
+    text-align: center;
+  }
+
+  strong {
+    display: block;
+    font-family: var(--cc-font-family-heading);
+    font-weight: var(--cc-weight-heading);
+    letter-spacing: var(--cc-tracking-heading);
+    font-size: var(--cc-tile-name);
+    line-height: var(--cc-line-height-hero);
+    margin-top: var(--cc-space-sm);
+  }
+
+  a p {
+    margin: var(--cc-space-sm);
+    font-size: var(--cc-font-size-sm);
+    overflow-wrap: anywhere;
+  }
+
+  a[aria-current] {
+    outline: var(--cc-rule);
+    outline-offset: calc(-1 * var(--cc-space-sm));
+  }
+
+  a:focus-visible {
+    outline: var(--cc-rule);
+    outline-offset: var(--cc-space-xs);
+  }
+
+  .tiles:has(a:is(:hover, :focus-visible)) a:not(:hover, :focus-visible) {
+    filter: saturate(35%) brightness(85%);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    a {
+      transition: transform 160ms, box-shadow 160ms, filter 160ms;
+    }
+
+    a:is(:hover, :focus-visible) {
+      z-index: 1;
+      transform: scale(1.05);
+      box-shadow: var(--cc-space-xs) var(--cc-space-xs) var(--cc-ink);
+    }
+  }
+
+  @media (width < 760px) {
+    .tiles {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .menu {
+      grid-template-columns: 1fr;
+    }
+
+    .menu a {
+      display: grid;
+      grid-template-columns: var(--cc-space-xl) 1fr;
+      align-items: center;
+      gap: var(--cc-space-md);
+      text-align: left;
+    }
+
+    strong {
+      font-size: var(--cc-font-size-lg);
+    }
+
+    p {
+      hyphens: auto;
+    }
+
+    .menu strong, .menu p {
+      margin: 0;
+    }
+  }
+</style>

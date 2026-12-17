@@ -29,8 +29,12 @@ pnpm dev            # http://localhost:4321
   shared component from `src/components/` with their locale.
 - `src/i18n/`: all user-facing text, German (`de.ts`, the source) and English (`en.ts`, must have
   the same keys). No text is written into components directly.
-- `src/styles/tokens.css`: colors, type and spacing as CSS variables. They are placeholders until
-  the suite's visual identity is decided and will then come from the brand package.
+- `src/styles/tokens.css`: brand colors, type and spacing as CSS variables (light only). They will
+  come from the brand package once it exists.
+- `src/apps.ts`: the five apps in their fixed order, with slug, repository and accent color.
+- `src/assets/illustrations/`: generated illustrations as transparent PNGs, each with a `.md`
+  recording how it was made (tool, references, prompt, post-processing). Pages look them up through
+  `src/illustrations.ts`; a missing file leaves an empty slot and the layout holds without images.
 - Images: through Astro's `<Image>`/`<Picture>` from `src/assets/`, so the build creates AVIF/WebP
   in the sizes needed. Commit sources at a sensible resolution, not raw exports: every version of
   a file stays in the history.

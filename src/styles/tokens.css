@@ -1,43 +1,54 @@
-/*
- * Design tokens. Placeholders until the visual identity (CC-14) is decided; they are named like
- * the tokens the brand package will publish (CC-20), so switching to it later is a swap.
- */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
+  --cc-paper: #fef6ea;
+  --cc-ink: #000000;
+  --cc-manager: #fb7a15;
+  --cc-leeroy: #fddb02;
+  --cc-budget: #19f678;
+  --cc-cats: #33fbfd;
+  --cc-hampster: #fc71a8;
+  --cc-orly: #b2b6bb;
 
-  --cc-color-background: #fbfaf7;
-  --cc-color-surface: #ffffff;
-  --cc-color-text: #1f1d1a;
-  --cc-color-text-muted: #5f5a52;
-  --cc-color-border: #e4e0d8;
-  --cc-color-accent: #b4541c;
+  --cc-color-background: var(--cc-paper);
+  --cc-color-text: var(--cc-ink);
+  --cc-color-accent: var(--cc-ink);
+  --cc-rule: 2px solid var(--cc-ink);
+  --cc-radius-card: 0.875rem;
+  --cc-tile-name: clamp(1.25rem, 3vw, 2.5rem);
+  --cc-bubble-border: 0.1875rem solid var(--cc-ink);
+  --cc-manager-width: 10rem;
+  --cc-bubble-width: 13rem;
+  --cc-hero-size: clamp(2.75rem, 15.65cqi, 5rem);
+  --cc-radius-pill: 100rem;
 
-  --cc-font-family-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --cc-font-family-heading: var(--cc-font-family-body);
-  --cc-font-size-sm: 0.875rem;
-  --cc-font-size-md: 1rem;
-  --cc-font-size-lg: 1.25rem;
-  --cc-font-size-xl: clamp(2rem, 1.5rem + 2.5vw, 3.5rem);
-  --cc-line-height-body: 1.6;
-  --cc-line-height-heading: 1.15;
+  --cc-font-family-body: Inter, system-ui, sans-serif;
+  --cc-font-family-heading: "Inter Tight", "Arial Black", system-ui, sans-serif;
+  --cc-font-size-sm: 0.9375rem;
+  --cc-font-size-md: 1.125rem;
+  --cc-font-size-lg: 1.5rem;
+  --cc-font-size-xl: clamp(2.75rem, 1.75rem + 4vw, 5rem);
+  --cc-font-size-section: 2.75rem;
+  --cc-font-size-mark: clamp(2rem, 4vw, 3rem);
+  --cc-line-height-body: 1.5;
+  --cc-line-height-heading: calc(46 / 44);
+  --cc-line-height-hero: 0.98;
+  --cc-tracking-heading: -0.04em;
+  --cc-weight-heading: 900;
+  --cc-weight-medium: 500;
 
   --cc-space-xs: 0.25rem;
   --cc-space-sm: 0.5rem;
   --cc-space-md: 1rem;
+  --cc-art-gap: 1.5rem;
   --cc-space-lg: 2rem;
   --cc-space-xl: 4rem;
-
-  --cc-radius-md: 0.5rem;
-  --cc-content-width: 64rem;
+  --cc-content-width: 82.5rem;
+  --cc-reading-width: 44rem;
+  --cc-gutter: var(--cc-space-lg);
 }
 
-@media (prefers-color-scheme: dark) {
+@media (width < 760px) {
   :root {
-    --cc-color-background: #161513;
-    --cc-color-surface: #1f1d1a;
-    --cc-color-text: #f1eee8;
-    --cc-color-text-muted: #aaa398;
-    --cc-color-border: #34312c;
-    --cc-color-accent: #e8834a;
+    --cc-gutter: 1.25rem;
   }
 }

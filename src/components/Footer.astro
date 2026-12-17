@@ -13,19 +13,21 @@ const m = useMessages(locale);
 
 <footer>
   <div class="inner">
-    <span>© {new Date().getFullYear()} {m.site.name}</span>
+    <span>{m.footer.copyright}</span>
     <nav>
       <a href={getRelativeLocaleUrl(locale, "impressum/")}>{m.footer.imprint}</a>
       <a href={getRelativeLocaleUrl(locale, "datenschutz/")}>{m.footer.privacy}</a>
       <a href={links.websiteSource}>{m.footer.source}</a>
+      <a href={links.github}>{m.nav.github}</a>
     </nav>
   </div>
 </footer>
 
 <style>
   footer {
-    border-top: 1px solid var(--cc-color-border);
-    color: var(--cc-color-text-muted);
+    border-top: var(--cc-rule);
+    font-family: var(--cc-font-family-heading);
+    font-weight: var(--cc-weight-heading);
     font-size: var(--cc-font-size-sm);
   }
 
@@ -36,11 +38,20 @@ const m = useMessages(locale);
     gap: var(--cc-space-md);
     max-width: var(--cc-content-width);
     margin: 0 auto;
-    padding: var(--cc-space-lg) var(--cc-space-md);
+    padding: var(--cc-space-md) var(--cc-gutter);
   }
 
   nav {
+    flex-wrap: wrap;
     display: flex;
     gap: var(--cc-space-md);
+  }
+
+  nav a {
+    text-decoration: none;
+  }
+
+  nav a:hover {
+    text-decoration: underline;
   }
 </style>

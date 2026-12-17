@@ -3,6 +3,8 @@ import { type Locale, useMessages } from "../i18n/index.ts";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { imprintAddress, links } from "../links.ts";
 
+import LegalHeading from "./LegalHeading.astro";
+
 interface Props {
   locale: Locale;
 }
@@ -11,8 +13,7 @@ const m = useMessages(Astro.props.locale);
 ---
 
 <BaseLayout route="impressum/" title={m.imprint.title}>
-  <h1>{m.imprint.title}</h1>
-
+  <LegalHeading title={m.imprint.title} bubble={m.imprint.bubble} alt={m.imprint.alt} image="manager-imprint" />
   <h2>{m.imprint.provider}</h2>
   <address>
     {imprintAddress.map((line) => <span>{line}</span>)}
@@ -24,10 +25,6 @@ const m = useMessages(Astro.props.locale);
 </BaseLayout>
 
 <style>
-  h1 {
-    margin: 0 0 var(--cc-space-lg);
-  }
-
   h2 {
     margin: var(--cc-space-lg) 0 var(--cc-space-sm);
     font-size: var(--cc-font-size-lg);

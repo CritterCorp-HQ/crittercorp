@@ -10,6 +10,7 @@ interface Props {
   route: string;
   /** The page's own title; the site's name is appended. Without it the site's name alone. */
   title?: string;
+  pageTitle?: string;
   description?: string;
   /** The page uses the full width and sets its own spacing (a page-wide image, for example). */
   fullBleed?: boolean;
@@ -18,7 +19,7 @@ interface Props {
 const { route, title, description, fullBleed = false } = Astro.props;
 const locale = toLocale(Astro.currentLocale);
 const m = useMessages(locale);
-const fullTitle = title ? `${title} · ${m.site.name}` : m.site.name;
+const fullTitle = Astro.props.pageTitle ?? (title ? `${title} · ${m.site.name}` : m.site.name);
 ---
 
 <!doctype html>
@@ -52,7 +53,7 @@ const fullTitle = title ? `${title} · ${m.site.name}` : m.site.name;
     width: 100%;
     max-width: var(--cc-content-width);
     margin: 0 auto;
-    padding: var(--cc-space-xl) var(--cc-space-md);
+    padding: var(--cc-space-xl) var(--cc-gutter);
   }
 
   main.full-bleed {
