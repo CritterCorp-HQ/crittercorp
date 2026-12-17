@@ -25,7 +25,7 @@ export const en: Messages = {
     headline: ["Serious", "software.", "Questionable", "management."],
     sub: "Open-source apps for you and the people you share them with. Hosted on your own server.",
     cta: "Explore the apps",
-    alt: "The CritterCorp office kitchen. The squirrel from Management stands on top of the headline and points sternly at the staff, who do not look up: Leeroy the chicken raises a mug with its beak open, the badger keeps a ledger, CATS sprawls in the red swivel chair with three bookmarks in one claw, the hamster raises a lecturing finger, and the owl stares aghast into a newspaper.",
+    alt: "The CritterCorp office kitchen. The squirrel from Management stands on top of the headline and points sternly at the staff, who do not look up: Leeroy the chicken raises a mug with his beak open, the badger keeps a ledger, CATS sprawls in the red swivel chair with three bookmarks in one claw, the hamster raises a lecturing finger, and the owl stares aghast into a newspaper.",
     team: "Meet the team",
     platform: "What every app brings",
     intro:
@@ -121,7 +121,7 @@ export const en: Messages = {
       summary: "Bookmarks: save fast, sort later, find again.",
       headline: ["Your bookmarks", "now belong to CATS."],
       sub: "A lightweight, self-hosted bookmark manager with a modern layout. One container plus PostgreSQL, nothing more.",
-      alt: "Management offers CATS in her red swivel chair a note with a link, like a petition. CATS grants an audience with a single long glance, bookmarks fanned in her claw.",
+      alt: "Management offers CATS in their red swivel chair a note with a link, like a petition. CATS grants an audience with a single long glance, bookmarks fanned in their claw.",
       features: [
         {
           heading: "One move is enough.",
@@ -143,7 +143,7 @@ export const en: Messages = {
         "CATS the cat with one narrow yellow eye and a red lens, fanning three bookmarks in a metal claw.",
       why: "It was only ever supposed to be about saving bookmarks. The alternatives bring headless browsers, search engines and AI tagging, or cannot be self-hosted, and the bells and whistles rarely switch off. CATS is one container plus PostgreSQL. It is private by default; you share it with a household or a small team through collections with roles and invitations.",
       character:
-        "The captain treats a bookmark collection like a conquered galaxy. One slow glance is enough to send Management back into the corridor.",
+        "Captain CATS treats a bookmark collection like a conquered galaxy. One slow glance is enough to send Management back into the corridor.",
     },
     hampster: {
       title: "Hampster – self-hosted media management | CritterCorp",
@@ -251,7 +251,7 @@ export const en: Messages = {
   },
   privacy: {
     bubble: "I wanted tracking. I was overruled.",
-    alt: "The squirrel from Management grimly holds an empty cookie jar and an unused magnifying glass, a padlock on the wall behind him. CATS glances over from her chair.",
+    alt: "The squirrel from Management grimly holds an empty cookie jar and an unused magnifying glass, a padlock on the wall behind him. CATS glances over from their chair.",
     title: "Privacy policy",
     controller: "Controller",
   },

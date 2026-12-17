@@ -24,7 +24,7 @@ export const de = {
     headline: ["Seriöse", "Software.", "Fragwürdiges", "Management."],
     sub: "Open-Source-Apps für dich und die Menschen, mit denen du sie teilst. Gehostet auf deinem eigenen Server.",
     cta: "Zu den Apps",
-    alt: "Die Büroküche von CritterCorp. Das Eichhörnchen vom Management steht oben auf der Überschrift und zeigt streng auf die Belegschaft, die sich nicht stören lässt: Das Huhn Leeroy hebt mit offenem Schnabel eine Tasse, der Dachs führt ein Kassenbuch, die Katze CATS lümmelt mit drei Lesezeichen in der Klaue im roten Drehstuhl, der Hamster hebt belehrend den Finger, und die Eule starrt entgeistert in ihre Zeitung.",
+    alt: "Die Büroküche von CritterCorp. Das Eichhörnchen vom Management steht oben auf der Überschrift und zeigt streng auf die Belegschaft, die sich nicht stören lässt: Das Huhn Leeroy hebt mit offenem Schnabel eine Tasse, der Dachs führt ein Kassenbuch, die Katze CATS lümmelt mit drei Lesezeichen in der Klaue im roten Drehstuhl, die Hamsterin hebt belehrend den Finger, und die Eule starrt entgeistert in ihre Zeitung.",
     team: "Das Team",
     platform: "Was jede App mitbringt",
     intro:
@@ -105,7 +105,7 @@ export const de = {
         {
           heading: "Ein Budget, mehrere Köpfe.",
           text: "Lade andere in dein Budget ein, mit Rollen, und führe darin mehrere Konten. Konten müssen nicht angebunden sein: Auch manuelle Konten und Buchungen gehören dazu.",
-          alt: "Dachs und Hamster beugen sich mit Bleistiften über dasselbe Kassenbuch. Hampster hat eine sehr große Zahl notiert, und der Dachs reißt zum ersten Mal die Augen auf.",
+          alt: "Dachs und Hamsterin beugen sich mit Bleistiften über dasselbe Kassenbuch. Hampster hat eine sehr große Zahl notiert, und der Dachs reißt zum ersten Mal die Augen auf.",
         },
       ],
       portraitAlt:
@@ -120,7 +120,7 @@ export const de = {
       summary: "Lesezeichen schnell speichern, später sortieren, wiederfinden.",
       headline: ["Deine Lesezeichen", "gehören jetzt CATS."],
       sub: "Schlanke, selbst gehostete Lesezeichenverwaltung mit modernem Layout. Ein Container plus PostgreSQL, mehr nicht.",
-      alt: "Das Management reicht der Katze CATS in ihrem roten Drehstuhl einen Zettel mit einem Link wie eine Bittschrift. CATS gewährt eine Audienz, mit einem einzigen langen Blick, die Lesezeichen in der Klaue.",
+      alt: "Das Management reicht CATS im roten Drehstuhl einen Zettel mit einem Link wie eine Bittschrift. CATS gewährt eine Audienz, mit einem einzigen langen Blick, die Lesezeichen in der Klaue.",
       features: [
         {
           heading: "Ein Handgriff genügt.",
@@ -139,10 +139,10 @@ export const de = {
         },
       ],
       portraitAlt:
-        "CATS, die Katze mit schmalem gelbem Auge und roter Linse, fächert drei Lesezeichen in ihrer Metallklaue auf.",
+        "CATS, die Katze mit schmalem gelbem Auge und roter Linse, fächert drei Lesezeichen in der Metallklaue auf.",
       why: "Eigentlich sollte es nur ums Speichern von Lesezeichen gehen. Die Alternativen bringen Headless-Browser, Suchmaschinen und KI-Tagging mit oder lassen sich nicht selbst hosten, und abschalten lässt sich der Firlefanz selten. CATS ist ein Container plus PostgreSQL. Standardmäßig ist alles privat; über Sammlungen mit Rollen und Einladungen teilst du es mit dem Haushalt oder einem kleinen Team.",
       character:
-        "Die Kapitänin behandelt eine Lesezeichensammlung wie eine eroberte Galaxie. Ein langsamer Blick genügt, um Management zurück auf den Flur zu schicken.",
+        "Käpt’n CATS behandelt eine Lesezeichensammlung wie eine eroberte Galaxie. Ein langsamer Blick genügt, um Management zurück auf den Flur zu schicken.",
     },
     hampster: {
       title: "Hampster – selbst gehostete Medienverwaltung | CritterCorp",
@@ -169,7 +169,7 @@ export const de = {
         },
       ],
       portraitAlt:
-        "Hampster, der Hamster mit runden Backen und eckiger Brille, hebt mitten im Satz den Finger, eine Schallplatte unter dem Arm.",
+        "Hampster, die Hamsterin mit runden Backen und eckiger Brille, hebt mitten im Satz den Finger, eine Schallplatte unter dem Arm.",
       why: "Für einzelne Medienarten gibt es gute Seiten, für Bücher, für Platten, für Filme. Die beste Software, um alles zusammen zu verwalten, war lange ein Java-Client. Hampster soll der selbst gehostete Ort für alles sein: eine Sammlung scannen, Daten aus Quellen holen, eine Wunschliste führen.",
       character:
         "Eine höfliche Frage zu einem Roman bringt dir eine Führung durch rumänischen Synthwave von 1993 ein. Die Begeisterung ist echt, das Publikum optional.",
